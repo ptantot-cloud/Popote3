@@ -5361,6 +5361,15 @@
       if (action === "toggle-cook-mode" && state.cookOverlay) {
         state.cookOverlay.mode = state.cookOverlay.mode === "fiche" ? "list" : "fiche"; render(); return;
       }
+      if ((action === "cook-prev-step" || action === "cook-next-step") && state.cookOverlay) {
+        const recipe = state.recipes.find((item) => item.id === state.cookOverlay.recipeId);
+        const lastStep = Math.max(0, (recipe?.steps?.length || 0) - 1);
+        const direction = action === "cook-next-step" ? 1 : -1;
+        const currentStep = Math.floor(Number(state.cookOverlay.activeStep) || 0);
+        state.cookOverlay.activeStep = Math.max(0, Math.min(lastStep, currentStep + direction));
+        render();
+        return;
+      }
       if (action === "cook-toggle-step" && state.cookOverlay) {
         const stepIndex = Number(target.dataset.idx);
         if (Number.isInteger(stepIndex) && stepIndex >= 0) {
