@@ -4500,7 +4500,7 @@
                       <li class="rounded-2xl bg-slate-900 border border-slate-800 overflow-hidden">
                         <button type="button" data-action="cook-toggle-step" data-idx="${idx}" aria-expanded="${!isCollapsed}" class="w-full p-4 flex items-center gap-3.5 text-left">
                           <span class="w-7 h-7 rounded-full bg-indigo-600 text-white text-xs font-extrabold flex items-center justify-center shrink-0">${idx + 1}</span>
-                          <span class="flex-1 min-w-0 text-indigo-300 text-sm sm:text-base font-extrabold leading-snug">${escapeHtml(stepTitle)}</span>
+                          <span class="flex-1 min-w-0 text-sm sm:text-base font-extrabold leading-snug ${isCollapsed ? "text-emerald-300 line-through decoration-emerald-400" : "text-indigo-300"}">${escapeHtml(stepTitle)}</span>
                           <span aria-hidden="true" class="text-slate-400 text-lg leading-none">${isCollapsed ? "+" : "−"}</span>
                         </button>
                         ${isCollapsed ? "" : `<div class="px-4 pb-4 pl-[3.75rem] text-slate-200 text-sm sm:text-base leading-relaxed">${formatStepBulletsHtml(st.text, "dark-body")}</div>`}
