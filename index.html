@@ -4517,6 +4517,21 @@
       render();
     }
 
+    function renderPreservingCookListScroll() {
+      const scrollSelectors = [".cook-list-layout", ".landscape-cook-ingredients", ".landscape-cook-steps"];
+      const scrollPositions = scrollSelectors.map((selector) => document.querySelector(selector)?.scrollTop);
+      const pageScrollX = window.scrollX;
+      const pageScrollY = window.scrollY;
+      render();
+      scrollSelectors.forEach((selector, index) => {
+        const element = document.querySelector(selector);
+        if (element && Number.isFinite(scrollPositions[index])) {
+          element.scrollTop = scrollPositions[index];
+        }
+      });
+      window.scrollTo(pageScrollX, pageScrollY);
+    }
+
     function renderStoreOverlay() {
       if (!state.storeOverlay) return "";
       const { keepScreenAwake, wakeLockBadgeText } = state.storeOverlay;
@@ -5421,7 +5436,7 @@
           if (collapsedSteps.has(stepIndex)) collapsedSteps.delete(stepIndex);
           else collapsedSteps.add(stepIndex);
           state.cookOverlay.collapsedSteps = [...collapsedSteps];
-          render();
+          renderPreservingCookListScroll();
         }
         return;
       }
