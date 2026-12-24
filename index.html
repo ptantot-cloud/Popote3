@@ -105,10 +105,11 @@
       }
     }
 
-    @media (max-width: 639px) and (orientation: landscape) {
+    @media (max-width: 767px) and (orientation: landscape) {
       .cook-list-layout {
         display: grid !important;
         grid-template-columns: minmax(0, 44%) minmax(0, 1fr) !important;
+        grid-auto-rows: minmax(0, 1fr) !important;
         overflow: hidden !important;
       }
       .cook-list-layout .landscape-cook-ingredients,
@@ -5082,25 +5083,27 @@
       render();
     }
 
-    document.addEventListener("pointerdown", (e) => {
-      if (e.pointerType === "mouse" || state.cookOverlay?.mode !== "fiche" || !e.target.closest(".cook-fiche-stage")) {
+    document.addEventListener("touchstart", (e) => {
+      if (e.touches.length !== 1 || state.cookOverlay?.mode !== "fiche" || !e.target.closest(".cook-fiche-stage")) {
         cookFicheSwipeStart = null;
         return;
       }
-      cookFicheSwipeStart = { x: e.clientX, y: e.clientY };
-    });
+      cookFicheSwipeStart = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+    }, { passive: true });
 
-    document.addEventListener("pointerup", (e) => {
+    document.addEventListener("touchend", (e) => {
       const start = cookFicheSwipeStart;
       cookFicheSwipeStart = null;
       if (!start || state.cookOverlay?.mode !== "fiche") return;
-      const deltaX = e.clientX - start.x;
-      const deltaY = e.clientY - start.y;
+      const touch = e.changedTouches[0];
+      if (!touch) return;
+      const deltaX = touch.clientX - start.x;
+      const deltaY = touch.clientY - start.y;
       if (Math.abs(deltaX) < 50 || Math.abs(deltaX) < Math.abs(deltaY) * 1.25) return;
       changeCookStep(deltaX < 0 ? 1 : -1);
-    });
+    }, { passive: true });
 
-    document.addEventListener("pointercancel", () => {
+    document.addEventListener("touchcancel", () => {
       cookFicheSwipeStart = null;
     });
 
