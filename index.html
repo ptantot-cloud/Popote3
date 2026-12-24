@@ -105,19 +105,27 @@
       }
     }
 
-    @media (max-width: 767px) and (orientation: landscape) {
+    @media (orientation: landscape) {
       .cook-list-layout {
         display: grid !important;
-        grid-template-columns: minmax(0, 44%) minmax(0, 1fr) !important;
-        grid-auto-rows: minmax(0, 1fr) !important;
+        grid-template-columns: minmax(0, 5fr) minmax(0, 7fr) !important;
+        grid-template-rows: minmax(0, 1fr) !important;
+        gap: 0.85rem !important;
         overflow: hidden !important;
       }
       .cook-list-layout .landscape-cook-ingredients,
       .cook-list-layout .landscape-cook-steps {
+        grid-column: auto !important;
         height: 100% !important;
         min-height: 0 !important;
         max-height: 100% !important;
         overflow-y: auto !important;
+      }
+    }
+
+    @media (min-width: 1024px) and (orientation: landscape) {
+      .cook-list-layout {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) !important;
       }
     }
 
